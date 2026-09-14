@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ config.site_description }}">
+    <meta name="author" content="{{ config.site_author }}">
+    <meta name="theme-color" content="#f4f7fb">
+    <title>{{ config.site_name }}</title>
+    <link rel="icon" href="{{ 'img/favicon.ico' | url }}">
+    <link rel="stylesheet" href="{{ 'assets/stylesheets/main.css' | url }}">
+    <script>
+      (function () {
+        var savedTheme = localStorage.getItem('walid-theme');
+        var preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = savedTheme || preferredTheme;
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" data-site-header>
+      <div class="nav-shell">
+        <a class="brand" href="#walid-loudin" aria-label="Walid Loudin — Home">
+          <span class="brand-mark" aria-hidden="true">WL</span>
+          <span class="brand-name">Walid Loudin</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#education">Education</a>
+          <a href="#technical-skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="utility-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.6 15.4A9 9 0 0 1 8.6 3.4a9 9 0 1 0 12 12Z"></path>
+            </svg>
+          </button>
+          <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-navigation">
+            <span></span><span></span>
+            <span class="sr-only">Open navigation</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-navigation" data-mobile-nav aria-label="Mobile navigation">
+        <a href="#education"><span>Education</span><span>01</span></a>
+        <a href="#technical-skills"><span>Skills</span><span>02</span></a>
+        <a href="#projects"><span>Projects</span><span>03</span></a>
+        <a href="#experience"><span>Experience</span><span>04</span></a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      {{ page.content }}
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <p>© <span data-current-year></span> Walid Loudin</p>
+        <a href="#walid-loudin">
+          <span>Back to top</span>
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+    </footer>
+
+    <script src="{{ 'assets/javascripts/main.js' | url }}"></script>
+  </body>
+</html>

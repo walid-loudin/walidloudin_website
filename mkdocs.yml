@@ -1,5 +1,16 @@
 site_name: Walid Loudin
+site_description: Curriculum vitae of Walid Loudin, software engineering student in Montreal.
+site_author: Walid Loudin
+site_url: https://walidloudin.vercel.app
+
+theme:
+  name: null
+  custom_dir: theme
+
 nav:
   - Home: index.md
-  - About: about.md
-theme: readthedocs
+
+extra:
+  generator: false
+
+strict: true
