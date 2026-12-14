@@ -435,12 +435,17 @@ main h1 + p {
   line-height: 1.75;
 }
 
-main h1 + p a {
+main h1 + p a,
+main h3 a {
   color: var(--ink);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-color: var(--blue);
   text-underline-offset: 4px;
+}
+
+main h1 + p a {
+  overflow-wrap: anywhere;
 }
 
 main h2 {
